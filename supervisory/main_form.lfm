@@ -1,0 +1,17 @@
+object FormularioPrincipal: TFormularioPrincipal
+  Left = 100
+  Height = 940
+  Top = 80
+  Width = 1440
+  Caption = 'Simulador Industrial de Controle de Motores'
+  Color = 1642255
+  Font.CharSet = DEFAULT_CHARSET
+  Font.Color = clWhite
+  Font.Height = -13
+  Font.Name = 'Segoe UI'
+  Position = poScreenCenter
+  OnCreate = CriarFormulario
+  OnCloseQuery = ConsultarFechamento
+  OnDestroy = DestruirFormulario
+  OnResize = RedimensionarFormulario
+end

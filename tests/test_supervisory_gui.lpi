@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/><General><SessionStorage Value="InProjectDir"/><ResourceType Value="res"/></General>
+    <BuildModes><Item Name="Default" Default="True"/></BuildModes>
+    <RequiredPackages><Item><PackageName Value="TAChartLazarusPkg"/></Item><Item><PackageName Value="LCL"/></Item></RequiredPackages>
+    <Units><Unit><Filename Value="test_supervisory_gui.lpr"/><IsPartOfProject Value="True"/></Unit></Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/><Target><Filename Value="../supervisory/build/test_supervisory_gui.exe"/></Target>
+    <SearchPaths><OtherUnitFiles Value="../supervisory"/><IncludeFiles Value="$(ProjOutDir)"/><UnitOutputDirectory Value="../supervisory/build/units/gui-tests"/></SearchPaths>
+    <CodeGeneration><TargetCPU Value="x86_64"/><TargetOS Value="win64"/><Checks><RangeChecks Value="True"/><OverflowChecks Value="True"/></Checks><Optimizations><OptimizationLevel Value="1"/></Optimizations></CodeGeneration>
+    <Other><CustomOptions Value="-gl -Cr -Co -Sa -vewnh"/></Other>
+  </CompilerOptions>
+</CONFIG>

@@ -1,0 +1,57 @@
+# Arquivos gerados pelo ESP-IDF e CMake
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Artefatos compilados de C, Assembly e Fortran
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.elf
+*.bin
+*.map
+*.mod
+*.smod
+*.d
+
+# Arquivos gerados pelo Free Pascal e Lazarus (preservar .pas, .lfm, .lpi, .lpr)
+lib/
+backup/
+*.ppu
+*.compiled
+*.or
+*.rst
+*.rsj
+*.lps
+*.dbg
+*.dSYM/
+
+# Cópias de segurança do editor e arquivos do sistema operacional
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Arquivos temporários do Word
+~$*
+
+# Modelos, versões anteriores e materiais de apoio do artigo
+docs/artigo/
+
+# Arquivos locais das ferramentas
+.github/modernize/

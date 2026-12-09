@@ -1,0 +1,10 @@
+# ESP32 padrão: ESP32-WROOM-32D, Xtensa LX6.
+CONFIG_IDF_TARGET="esp32"
+
+# A UART0 pertence exclusivamente ao controlador do protocolo serial.
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+
+# A placa testada possui 4 MB de memória Flash.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
