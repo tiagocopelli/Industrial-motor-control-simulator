@@ -7,8 +7,6 @@ simula o motor e apresenta o supervisório gráfico.
 Versões atuais: **firmware 0.5.0**, protocolo ASCII em português e **DLL 0.2.0**.
 A tradução abrange interface, comentários, identificadores próprios, mensagens,
 documentação, comandos, respostas, símbolos exportados e novos arquivos CSV.
-Palavras-chave das linguagens, APIs das bibliotecas, nomes técnicos de arquivos
-e dados históricos permanecem intactos quando necessários.
 
 ## Abrir o supervisório
 
@@ -24,7 +22,7 @@ Padrões: referência 1500 RPM, duração 15 s, período 20 ms, carga zero,
 Kp=0.08, Ki=0.12 e Kd=0.005. Use ponto decimal nos parâmetros. Durante a
 execução, **Aplicar referência** e **Aplicar carga** enviam alterações por fila.
 **Parar** cancela a sessão; **Reiniciar** limpa o estado enquanto ocioso.
-O fechamento da janela aguarda o encerramento seguro do trabalhador.
+O fechamento da janela aguarda o encerramento seguro.
 
 ## Ambiente e arquitetura
 
@@ -35,7 +33,7 @@ O fechamento da janela aguarda o encerramento seguro do trabalhador.
 - Motor DC hipotético de 24 V, precisão dupla e RK4 com subpassos de até 1 ms.
 - Fortran 16.2.0 / MSYS2 UCRT64, DLL com oito funções BIND(C).
 - Free Pascal 3.2.2 x86_64/Win64 e Lazarus 4.8, LCL e TAChart nativos.
-- Um trabalhador Pascal possui a serial, o controlador HIL e a instância Fortran.
+- Pascal possui a serial, o controlador HIL e a instância Fortran.
   A interface recebe instantâneos a 10 Hz; não executa a malha na tarefa principal.
 
 Pastas: `firmware/`, `simulation/`, `supervisory/`, `tests/` e `docs/`.
@@ -73,7 +71,7 @@ idf.py -p COM11 -b 115200 flash
 O alvo é `esp32`, não ESP32-C3 ou ESP32-S3. A Flash permanece configurada
 para 4 MB. Feche a GUI antes de gravar ou executar outro cliente serial.
 
-## Protocolo em português
+## Protocolo
 
 Linhas ASCII terminadas por LF; CRLF também é aceito. Os comandos diferenciam
 maiúsculas e minúsculas. Exemplo:
@@ -100,13 +98,6 @@ Também existem `AJUDA`, `DEFINIR_PID`, `LER_PID`, `LER_SAIDA`,
 `CRC16_TESTAR` e `CRC16_DESEMPENHO`. Não há eco, mensagem periódica ou console
 concorrente na UART. O limite continua sendo 64 bytes por comando.
 
-**Migração incompatível:** clientes antigos do firmware 0.4.0 e bibliotecas
-que procuram os símbolos ingleses da DLL 0.1.0 precisam ser atualizados.
-Atualize firmware, DLL, supervisório e scripts em conjunto. A GUI rejeita
-versões incompatíveis em vez de tentar operar com um protocolo diferente.
-Consulte [o protocolo completo](docs/serial-protocol.md) e
-[a API Fortran](docs/motor-simulation.md).
-
 ## Segurança e limitações
 
 A proteção do ESP32 expira após 500 ms sem medição válida. O computador usa
@@ -118,9 +109,7 @@ saída zero e estado parado. Sem confirmação, a GUI informa a incerteza.
 
 Não há PWM físico. A planta pode inverter ou ultrapassar 3000 RPM sob torque
 externo; o HIL rejeita essa situação, sem saturar artificialmente o modelo.
-Os ganhos são provisórios e não foram ressintonizados na tradução. Windows
-não oferece garantia de tempo real rígido.
-
+Os ganhos são provisórios e não foram ressintonizados na tradução.
 ## Testes e resultados
 
 ```powershell
@@ -138,19 +127,12 @@ o estado inicial parado e referência zero; use-a antes dos ensaios HIL.
 Há testes de C, modelo Fortran, ABI, transporte, PID, CRC, concorrência,
 cancelamento, falhas, fila, instantâneos e limites dos gráficos.
 
-Os resultados históricos anteriores à tradução foram preservados. Na etapa
-7.3.1, a correção da leitura UART reduziu a média de aproximadamente 100 ms
+A correção da leitura UART reduziu a média de aproximadamente 100 ms
 para 2,262–4,741 ms no Pascal. Os ensaios de referência fixa tiveram período
 médio de 20,326 ms e zero atrasos acima de 1 ms em 738 ciclos por ensaio.
-Na GUI da etapa 7.4, os ensaios base/referência/carga mediram 20,337 / 20,298 /
+Na GUI, os ensaios base/referência/carga mediram 20,337 / 20,298 /
 20,273 ms, com 1/738, 2/739 e 1/740 prazos perdidos. Esses números pertencem
 às versões anteriores, não constituem novas medições da versão 0.5.0.
-
-Os arquivos novos usam cabeçalhos em português e ponto decimal. Os CSVs/JSONs
-históricos mantêm a grafia original para não adulterar os registros. O analisador
-de latência aceita os cabeçalhos antigos e novos e gera uma cópia derivada em
-português. As cópias de segurança da tradução ficam em
-`supervisory/build/traducao-pt-br/originais/`.
 
 ## Artigo
 
