@@ -1,0 +1,33 @@
+name: Testes em C
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [pid, crc16]
+    steps:
+      - name: Obter código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Compilar e executar
+        env:
+          SUITE: ${{ matrix.suite }}
+        shell: bash
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -Ifirmware/main \
+            "tests/test_${SUITE}.c" "firmware/main/${SUITE}.c" -lm -o "$RUNNER_TEMP/test_${SUITE}"
+          "$RUNNER_TEMP/test_${SUITE}"
