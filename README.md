@@ -1,5 +1,7 @@
 # Simulador industrial de controle de motores
 
+[![Testes em C](https://github.com/tiagocopelli/Industrial-motor-control-simulator/actions/workflows/testes-c.yml/badge.svg?branch=main)](https://github.com/tiagocopelli/Industrial-motor-control-simulator/actions/workflows/testes-c.yml)
+
 **Como o controlador reage quando a carga do motor aumenta?** Neste projeto, um ESP32 real executa o controle PID de velocidade de um motor CC virtual de 24 V. Pelo supervisório no Windows, é possível alterar a referência e o torque de carga durante o ensaio, acompanhar a resposta e exportar os resultados para Excel.
 
 O projeto usa *hardware-in-the-loop* (HIL). O controlador roda na placa, e o computador calcula a resposta do motor. Assim, é possível estudar atrasos de comunicação, saturação e perda de medições com apenas um ESP32 e um cabo USB de dados, sem acionar um motor físico.
@@ -40,6 +42,8 @@ flowchart TD
 Execute os comandos na raiz do repositório. Os exemplos de porta usam `COM11`. Substitua esse valor pela porta atribuída ao seu dispositivo.
 
 ### Testes locais
+
+O [GitHub Actions](https://github.com/tiagocopelli/Industrial-motor-control-simulator/actions/workflows/testes-c.yml) executa as suítes de PID e CRC16 em tarefas separadas a cada atualização da branch `main` e em pull requests. Para repetir a verificação pelo GitHub, abra o fluxo **Testes em C** e selecione **Run workflow**.
 
 Em um terminal Linux com GCC, compile e execute as duas suítes independentes do hardware.
 
